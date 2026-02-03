@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Rose 💘</title>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(#ff9a9e, #fad0c4);
+    font-family: 'Segoe UI', sans-serif;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .container {
+    position: relative;
+    top: 50%;
+    transform: translateY(-50%);
+    padding: 20px;
+  }
+
+  h1 {
+    color: #b30059;
+    font-size: 3em;
+  }
+
+  p {
+    font-size: 1.2em;
+    max-width: 600px;
+    margin: 20px auto;
+    color: #4d0026;
+  }
+
+  h2 {
+    margin-top: 30px;
+    font-size: 2em;
+    color: #800040;
+  }
+
+  button {
+    font-size: 20px;
+    padding: 12px 25px;
+    margin: 15px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  #yesBtn {
+    background: #ff3366;
+    color: white;
+  }
+
+  #noBtn {
+    background: #cccccc;
+    position: absolute;
+  }
+
+  img {
+    width: 200px;
+    border-radius: 20px;
+    margin-top: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  }
+
+  /* Floating hearts */
+  .heart {
+    position: fixed;
+    bottom: -20px;
+    font-size: 20px;
+    animation: floatUp 6s linear infinite;
+    color: red;
+  }
+
+  @keyframes floatUp {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-100vh); opacity: 0; }
+  }
+</style>
+</head>
+
+<body>
+
+<!-- Background Music -->
+<audio autoplay loop>
+  <source src="love.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+  <h1>My Dearest Rose 🌹</h1>
+
+  <p>
+    You are my today, my tomorrow, and my forever.  
+    Every heartbeat is a reminder of how deeply I love you.  
+    Happy Valentine’s Day, my everything.  
+    <br><br>
+    I Love You So Much.. Babyy 💖
+  </p>
+
+  <!-- IMAGE -->
+  <!-- Replace "photo.jpg" with your image file name -->
+  <img src="photo.jpg" alt="Us 💕">
+
+  <h2>
+    If I promised to choose you in every lifetime…  
+    would you be mine in this one? 💘
+  </h2>
+
+  <br>
+
+  <button id="yesBtn" onclick="sayYes()">YES 💕</button>
+  <button id="noBtn" onmouseover="moveNo()">NO 💔</button>
+</div>
+
+<script>
+/* NO button runs away */
+function moveNo() {
+  const btn = document.getElementById("noBtn");
+  const x = Math.random() * (window.innerWidth - btn.offsetWidth);
+  const y = Math.random() * (window.innerHeight - btn.offsetHeight);
+  btn.style.left = x + "px";
+  btn.style.top = y + "px";
+}
+
+/* YES button confetti */
+function sayYes() {
+  alert("You just made me the happiest person alive 💘😭");
+  for (let i = 0; i < 150; i++) {
+    createConfetti();
+  }
+}
+
+function createConfetti() {
+  const conf = document.createElement("div");
+  conf.style.position = "fixed";
+  conf.style.top = "0";
+  conf.style.left = Math.random() * 100 + "vw";
+  conf.style.width = "10px";
+  conf.style.height = "10px";
+  conf.style.backgroundColor = `hsl(${Math.random() * 360}, 100%, 70%)`;
+  conf.style.animation = "fall 3s linear forwards";
+  document.body.appendChild(conf);
+
+  setTimeout(() => conf.remove(), 3000);
+}
+
+/* Confetti animation */
+const style = document.createElement("style");
+style.innerHTML = `
+@keyframes fall {
+  to {
+    transform: translateY(100vh) rotate(360deg);
+    opacity: 0;
+  }
+}`;
+document.head.appendChild(style);
+
+/* Floating hearts */
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = Math.random() * 20 + 15 + "px";
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 6000);
+}, 300);
+</script>
+
+</body>
+</html>
